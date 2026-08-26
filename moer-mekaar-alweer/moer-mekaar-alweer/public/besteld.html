@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bestelling ontvang — Moer Mekaar Alweer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#151412; --bone:#ECE6D8; --blood:#B22222; --mustard:#D9A441; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bone); color: var(--ink);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 19px;
+    display: flex; align-items: center; justify-content: center; min-height: 100vh;
+    text-align: center; padding: 24px;
+  }
+  .box { max-width: 480px; }
+  h1 { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 2.5rem; color: var(--blood); margin-bottom: 16px; }
+  p { margin-bottom: 16px; font-size: 1.15rem; }
+  .mono { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: #4A4744; }
+  a.btn {
+    display: inline-block; margin-top: 20px; padding: 12px 24px;
+    background: var(--ink); color: var(--bone); text-decoration: none;
+    font-family: 'Anton', sans-serif; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>Dankie!</h1>
+    <p>Jou bestelling is ontvang. Sodra betaling bevestig is, plaas ons dit direk by Shen Sports en berei ons dit vir jou voor.</p>
+    <p class="mono" id="order-ref"></p>
+    <a href="/winkel.html" class="btn">Terug na winkel</a>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('order');
+    if (orderId) {
+      document.getElementById('order-ref').textContent = 'Bestelverwysing: ' + orderId;
+    }
+  </script>
+</body>
+</html>
